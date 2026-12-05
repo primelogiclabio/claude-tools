@@ -263,9 +263,10 @@ claude plugin install skill-buddy@claude-tools
 ```
 
 The five skills list skill-buddy as a dependency, so installing any of them
-installs it too, and Claude Code won't disable or uninstall it while one of
-them is enabled. To keep the skills without the character, turn its `show`
-option off (see [Changing plugin options](#changing-plugin-options)).
+installs it too. Claude Code won't disable it while one of them is enabled,
+and uninstalling it stops those skills from loading until it's installed
+again. To keep the skills without the character, turn its `show` option off
+(see [Changing plugin options](#changing-plugin-options)).
 
 A marketplace added from a local folder reads its catalog in place, but every
 plugin in it still installs from its own repo on GitHub. To work on a plugin,
