@@ -30,6 +30,7 @@ claude-tools/
 | --- | --- | --- |
 | [context-bar](https://github.com/primelogiclabio/claude-context-bar) | mod | Context card above the prompt, off until `/context-bar show` or the `showBand` option: the window as one bar split by `/context` category, a legend with exact figures, a fill badge coloured by threshold, plus session tokens, cost and plan rate limits; `/context-bar` for the text breakdown |
 | [resource-monitor](https://github.com/primelogiclabio/claude-resource-monitor) | mod | CPU and memory of Claude Code and the processes it started: **Resources** pane with sparklines, status-line readout, warning colours, and a `resources` tool for Claude |
+| [skill-buddy](https://github.com/primelogiclabio/claude-skill-buddy) | mod | A pixel character in a row above the prompt while one of your own skills is running: typing at his desk or jogging on a treadmill, one picked at random each run. The `plugins` option says whose skills count |
 | [generate-docs](https://github.com/primelogiclabio/claude-generate-docs) | skill | Generates project or research documentation, or step-by-step guides with fill-in fields, as self-contained HTML, Markdown, PDF or a Claude artifact (system/light/dark theme, a choice of accent colours, jump-to-section menu, interactive diagrams, filled-in values to export, import and share, works offline) |
 | [daily-organizer](https://github.com/primelogiclabio/claude-daily-organizer) | skill | A personal daily organizer on claude.ai: Today, Up Next, Waiting On and Done lists that you and Claude both update, with a morning plan and an end-of-day summary. Was workday-tracker |
 | [jira-dashboard](https://github.com/primelogiclabio/claude-jira-dashboard) | skill | A Jira dashboard on claude.ai: new, recently updated and your own tickets from your Jira site, refreshed through the Atlassian connector, with a review backlog and discussion flags with notes |
@@ -69,11 +70,11 @@ three modes, and each behaves differently:
 - **Desktop Code tab**: Claude Code with a graphical interface. Behaves like the
   CLI.
 
-| Where you use Claude | Skills: generate-docs, daily-organizer, jira-dashboard, git-repo-creator, project-progress | Mods: context-bar, resource-monitor, project-progress's pane |
+| Where you use Claude | Skills: generate-docs, daily-organizer, jira-dashboard, git-repo-creator, project-progress | Mods: context-bar, resource-monitor, skill-buddy, project-progress's pane |
 | --- | --- | --- |
-| **Claude Code CLI** (terminal, including IDE terminals and JetBrains) | ✔ (daily-organizer and jira-dashboard: need the Artifact tools, see below; jira-dashboard also the Atlassian connector; git-repo-creator: needs `git` and `gh`) | ✔ everything: panes, the bar above the prompt, commands, tools, status line |
-| **Desktop app, Code tab** (local or SSH session) | ✔ (daily-organizer and jira-dashboard: need the Artifact tools; jira-dashboard also the Atlassian connector; git-repo-creator: needs `git` and `gh`) | ✔ panes show as panels. Not in a **WSL** session, where plugins aren't available. |
-| **VS Code extension** chat panel | ✔ (daily-organizer and jira-dashboard: need the Artifact tools; jira-dashboard also the Atlassian connector; git-repo-creator: needs `git` and `gh`) | ⚠ partly. Hooks run, so the commands (`/context-bar`, `/resources text`, `/progress text`) and the tools work, but **panes and the bar aren't drawn**. |
+| **Claude Code CLI** (terminal, including IDE terminals and JetBrains) | ✔ (daily-organizer and jira-dashboard: need the Artifact tools, see below; jira-dashboard also the Atlassian connector; git-repo-creator: needs `git` and `gh`) | ✔ everything: panes, the bar above the prompt, commands, tools, status line (skill-buddy: the words only, a terminal can't draw its character) |
+| **Desktop app, Code tab** (local or SSH session) | ✔ (daily-organizer and jira-dashboard: need the Artifact tools; jira-dashboard also the Atlassian connector; git-repo-creator: needs `git` and `gh`) | ✔ panes show as panels, and skill-buddy draws its animated character. Not in a **WSL** session, where plugins aren't available. |
+| **VS Code extension** chat panel | ✔ (daily-organizer and jira-dashboard: need the Artifact tools; jira-dashboard also the Atlassian connector; git-repo-creator: needs `git` and `gh`) | ⚠ partly. Hooks run, so the commands (`/context-bar`, `/resources text`, `/progress text`) and the tools work, but **panes and the bar aren't drawn**, so skill-buddy shows nothing. |
 | **Desktop app, Cowork** | ✔ from your claude.ai account (path 2 below), except git-repo-creator, project-progress and jira-dashboard | ✘ mods are Claude Code only |
 | **Desktop app, Chat** | ✔ from your claude.ai account (path 2), except git-repo-creator, project-progress and jira-dashboard | ✘ |
 | **claude.ai on the web** | ✔ from your claude.ai account (path 2), except git-repo-creator, project-progress and jira-dashboard | ✘ claude.ai doesn't run mods |
@@ -258,6 +259,7 @@ claude plugin install git-repo-creator@claude-tools
 claude plugin install project-progress@claude-tools
 claude plugin install context-bar@claude-tools
 claude plugin install resource-monitor@claude-tools
+claude plugin install skill-buddy@claude-tools
 ```
 
 A marketplace added from a local folder reads its catalog in place, but every
@@ -396,6 +398,9 @@ Nothing is installed. Repeat the flag to load more than one plugin.
    it personal. Then use `/project-progress next` to start an item. The
    **Progress** pane opens where there's a `PROGRESS.md`; `/progress` shows or
    hides it.
+9. **skill-buddy:** nothing shows until one of your skills runs. Then a row
+   above the prompt shows the pixel character, typing or jogging, until
+   Claude finishes the turn. The `plugins` option lists whose skills count.
 
 #### Changing plugin options
 
@@ -405,6 +410,7 @@ The mods have options, listed in each one's README:
 | --- | --- |
 | context-bar | `showBand`, `showLegend`, `warnAt`, `dangerAt`, `showCost` |
 | resource-monitor | `cpuWarn`, `memWarn`, `intervalSeconds`, `statusLine`, `autoOpen`, `injectContext` |
+| skill-buddy | `plugins`, `includeUserSkills`, `scene` |
 | project-progress (its pane) | `showPane`, `statusLine` |
 
 Set them in `/config` inside a session, or from the shell:
