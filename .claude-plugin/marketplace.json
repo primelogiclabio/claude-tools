@@ -19,7 +19,7 @@
     },
     {
       "name": "generate-docs",
-      "source": { "source": "url", "url": "https://github.com/primelogiclabio/claude-generate-docs.git", "sha": "c68c5b31191a2319cee2ef053573d07bc69e10ed" },
+      "source": { "source": "url", "url": "https://github.com/primelogiclabio/claude-generate-docs.git", "sha": "2698b05f243e41b9bda9b39a671291dbcbbdb557" },
       "description": "Skill: generate project or research documentation, or step-by-step guides with fill-in fields, as self-contained HTML, Markdown, PDF or a Claude artifact (system/light/dark theme, a choice of accent colours, jump-to-section menu, interactive diagrams, filled-in values to export, import and share, no network calls)",
       "category": "skill"
     },
@@ -31,7 +31,7 @@
     },
     {
       "name": "jira-dashboard",
-      "source": { "source": "url", "url": "https://github.com/primelogiclabio/claude-jira-dashboard.git", "sha": "b37cb701f765d1d07aebdaf7b5eeea0ff1b4544e" },
+      "source": { "source": "url", "url": "https://github.com/primelogiclabio/claude-jira-dashboard.git", "sha": "96b98d692b2fb4902f2080dcd9871f283758baf5" },
       "description": "A Claude skill that keeps a Jira dashboard on claude.ai: new, recently updated and your own tickets from your Jira site, refreshed each morning through the Atlassian connector, with a review mark that keeps unreviewed tickets as a backlog.",
       "category": "skill"
     },
