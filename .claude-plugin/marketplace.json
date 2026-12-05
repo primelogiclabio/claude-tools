@@ -18,6 +18,12 @@
       "category": "mod"
     },
     {
+      "name": "skill-buddy",
+      "source": { "source": "url", "url": "https://github.com/primelogiclabio/claude-skill-buddy.git", "sha": "fc51980cc4a2a3bad8d922125e387a5f6c4891e1" },
+      "description": "Claude Code mod: a pixel character in a row above the prompt while one of your own skills is running, typing at his desk or jogging on a treadmill (one picked at random each run)",
+      "category": "mod"
+    },
+    {
       "name": "generate-docs",
       "source": { "source": "url", "url": "https://github.com/primelogiclabio/claude-generate-docs.git", "sha": "880e31f4d67b6495473987f0f90a7aa4facbd26d" },
       "description": "Skill: generate project or research documentation, or step-by-step guides with fill-in fields, as self-contained HTML, Markdown, PDF or a Claude artifact (system/light/dark theme, a choice of accent colours, jump-to-section menu, interactive diagrams, filled-in values to export, import and share, no network calls)",
