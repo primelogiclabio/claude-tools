@@ -30,7 +30,7 @@ claude-tools/
 | --- | --- | --- |
 | [context-bar](https://github.com/primelogiclabio/claude-context-bar) | mod | Context card above the prompt, off until `/context-bar show` or the `showBand` option: the window as one bar split by `/context` category, a legend with exact figures, a fill badge coloured by threshold, plus session tokens, cost and plan rate limits; `/context-bar` for the text breakdown |
 | [resource-monitor](https://github.com/primelogiclabio/claude-resource-monitor) | mod | CPU and memory of Claude Code and the processes it started: **Resources** pane with sparklines, status-line readout, warning colours, and a `resources` tool for Claude |
-| [skill-buddy](https://github.com/primelogiclabio/claude-skill-buddy) | mod | A pixel character in a row above the prompt while one of your own skills is running: typing at his desk or jogging on a treadmill, one picked at random each run. The `plugins` option says whose skills count |
+| [skill-buddy](https://github.com/primelogiclabio/claude-skill-buddy) | mod | A pixel character in a row above the prompt while one of your own skills is running: typing at his desk or jogging on a treadmill, one picked at random each run. Each of the five skills here installs it with itself; its `show` option turns it off, and `plugins` says whose skills count |
 | [generate-docs](https://github.com/primelogiclabio/claude-generate-docs) | skill | Generates project or research documentation, or step-by-step guides with fill-in fields, as self-contained HTML, Markdown, PDF or a Claude artifact (system/light/dark theme, a choice of accent colours, jump-to-section menu, interactive diagrams, filled-in values to export, import and share, works offline) |
 | [daily-organizer](https://github.com/primelogiclabio/claude-daily-organizer) | skill | A personal daily organizer on claude.ai: Today, Up Next, Waiting On and Done lists that you and Claude both update, with a morning plan and an end-of-day summary. Was workday-tracker |
 | [jira-dashboard](https://github.com/primelogiclabio/claude-jira-dashboard) | skill | A Jira dashboard on claude.ai: new, recently updated and your own tickets from your Jira site, refreshed through the Atlassian connector, with a review backlog and discussion flags with notes |
@@ -262,6 +262,11 @@ claude plugin install resource-monitor@claude-tools
 claude plugin install skill-buddy@claude-tools
 ```
 
+The five skills list skill-buddy as a dependency, so installing any of them
+installs it too, and Claude Code won't disable or uninstall it while one of
+them is enabled. To keep the skills without the character, turn its `show`
+option off (see [Changing plugin options](#changing-plugin-options)).
+
 A marketplace added from a local folder reads its catalog in place, but every
 plugin in it still installs from its own repo on GitHub. To work on a plugin,
 load a clone of its repo with method B or C.
@@ -400,7 +405,8 @@ Nothing is installed. Repeat the flag to load more than one plugin.
    hides it.
 9. **skill-buddy:** nothing shows until one of your skills runs. Then a row
    above the prompt shows the pixel character, typing or jogging, until
-   Claude finishes the turn. The `plugins` option lists whose skills count.
+   Claude finishes the turn. The `plugins` option lists whose skills count,
+   and `show` set to off hides it.
 
 #### Changing plugin options
 
@@ -410,7 +416,7 @@ The mods have options, listed in each one's README:
 | --- | --- |
 | context-bar | `showBand`, `showLegend`, `warnAt`, `dangerAt`, `showCost` |
 | resource-monitor | `cpuWarn`, `memWarn`, `intervalSeconds`, `statusLine`, `autoOpen`, `injectContext` |
-| skill-buddy | `plugins`, `includeUserSkills`, `scene` |
+| skill-buddy | `show`, `plugins`, `includeUserSkills`, `scene` |
 | project-progress (its pane) | `showPane`, `statusLine` |
 
 Set them in `/config` inside a session, or from the shell:
