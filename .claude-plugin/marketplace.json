@@ -25,7 +25,7 @@
     },
     {
       "name": "session-folders",
-      "source": { "source": "url", "url": "https://github.com/primelogiclabio/claude-session-folders.git", "sha": "7480115988fae5e5e168da5d34169c660d1219ab" },
+      "source": { "source": "url", "url": "https://github.com/primelogiclabio/claude-session-folders.git", "sha": "3a5f7a2ff3e36551085da878ed7271815c6494fb" },
       "description": "Claude Code mod: a pane listing every folder the session can reach, the start folder and each added folder, with its git branch; adds folders through /add-dir, or in the desktop app through the app's own folder access",
       "category": "mod"
     },
