@@ -31,13 +31,13 @@
     },
     {
       "name": "generate-docs",
-      "source": { "source": "url", "url": "https://github.com/primelogiclabio/claude-generate-docs.git", "sha": "c50bec181d0fbf297fd9571fb8394d32e332fa4b" },
+      "source": { "source": "url", "url": "https://github.com/primelogiclabio/claude-generate-docs.git", "sha": "d4672ec9d0bdb0af37aae844735235da88238435" },
       "description": "Skill: generate project or research documentation, or step-by-step guides with fill-in fields, as self-contained HTML, Markdown, PDF or a Claude artifact (system/light/dark theme, a choice of accent colours, jump-to-section menu, interactive diagrams, filled-in values to export, import and share, no network calls)",
       "category": "skill"
     },
     {
       "name": "daily-organizer",
-      "source": { "source": "url", "url": "https://github.com/primelogiclabio/claude-daily-organizer.git", "sha": "f76b267442af37bbf6eeea1f391f8c01ab99edcb" },
+      "source": { "source": "url", "url": "https://github.com/primelogiclabio/claude-daily-organizer.git", "sha": "e1671d84f9570e0064794c1b8c58ed543823c852" },
       "description": "A Claude skill that keeps your personal daily organizer on claude.ai: Today, Up Next, Waiting On and Done lists that you and Claude both update, with a morning plan and an end-of-day summary.",
       "category": "skill"
     },
