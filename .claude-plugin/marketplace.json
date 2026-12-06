@@ -25,7 +25,7 @@
     },
     {
       "name": "generate-docs",
-      "source": { "source": "url", "url": "https://github.com/primelogiclabio/claude-generate-docs.git", "sha": "bf546a0c928bf5c29553c38547e41bade0a80425" },
+      "source": { "source": "url", "url": "https://github.com/primelogiclabio/claude-generate-docs.git", "sha": "c50bec181d0fbf297fd9571fb8394d32e332fa4b" },
       "description": "Skill: generate project or research documentation, or step-by-step guides with fill-in fields, as self-contained HTML, Markdown, PDF or a Claude artifact (system/light/dark theme, a choice of accent colours, jump-to-section menu, interactive diagrams, filled-in values to export, import and share, no network calls)",
       "category": "skill"
     },
