@@ -37,7 +37,7 @@
     },
     {
       "name": "jira-dashboard",
-      "source": { "source": "url", "url": "https://github.com/primelogiclabio/claude-jira-dashboard.git", "sha": "697306628478214976c646f9f83172bf445649bb" },
+      "source": { "source": "url", "url": "https://github.com/primelogiclabio/claude-jira-dashboard.git", "sha": "6ddfad3e438026440405cb8bf42f379f5342317b" },
       "description": "A Claude skill that keeps a Jira dashboard on claude.ai: new, recently updated and your own tickets from your Jira site, refreshed each morning through the Atlassian connector, with a review mark that keeps unreviewed tickets as a backlog.",
       "category": "skill"
     },
