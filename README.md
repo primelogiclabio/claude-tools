@@ -411,11 +411,12 @@ Nothing is installed. Repeat the flag to load more than one plugin.
    Claude finishes the turn. The `plugins` option lists whose skills count,
    and `show` set to off hides it.
 10. **session-folders:** the **Session folders** pane opens beside the chat,
-    listing the start folder and every added folder with its git branch.
-    **Add folder** (`a`) adds another, and `/folders` shows or hides the
-    pane. From 1 December to 6 January it dresses up: `coal` means no git,
-    `lost in the snow` a missing folder, `snowed in` no answer from git; the
-    `season` option turns that off.
+    listing the start folder and every added folder with its git branch, in
+    your theme's colours (the `colour` option turns them off). **Add folder**
+    (`a`) adds another, and `/folders` shows or hides the pane. From
+    1 December to 6 January it dresses up in red and green: `coal` means no
+    git, `lost in the snow` a missing folder, `snowed in` no answer from git;
+    the `season` option turns that off.
 
 #### Changing plugin options
 
@@ -426,7 +427,7 @@ The mods have options, listed in each one's README:
 | context-bar | `showBand`, `showLegend`, `warnAt`, `dangerAt`, `showCost` |
 | resource-monitor | `cpuWarn`, `memWarn`, `intervalSeconds`, `statusLine`, `autoOpen`, `injectContext` |
 | skill-buddy | `show`, `plugins`, `includeUserSkills`, `scene` |
-| session-folders | `showPane`, `season` |
+| session-folders | `showPane`, `season`, `colour` |
 | project-progress (its pane) | `showPane`, `statusLine` |
 
 Set them in `/config` inside a session, or from the shell:
