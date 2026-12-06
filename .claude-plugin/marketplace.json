@@ -24,6 +24,12 @@
       "category": "mod"
     },
     {
+      "name": "session-folders",
+      "source": { "source": "url", "url": "https://github.com/primelogiclabio/claude-session-folders.git", "sha": "7480115988fae5e5e168da5d34169c660d1219ab" },
+      "description": "Claude Code mod: a pane listing every folder the session can reach, the start folder and each added folder, with its git branch; adds folders through /add-dir, or in the desktop app through the app's own folder access",
+      "category": "mod"
+    },
+    {
       "name": "generate-docs",
       "source": { "source": "url", "url": "https://github.com/primelogiclabio/claude-generate-docs.git", "sha": "c50bec181d0fbf297fd9571fb8394d32e332fa4b" },
       "description": "Skill: generate project or research documentation, or step-by-step guides with fill-in fields, as self-contained HTML, Markdown, PDF or a Claude artifact (system/light/dark theme, a choice of accent colours, jump-to-section menu, interactive diagrams, filled-in values to export, import and share, no network calls)",

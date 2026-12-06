@@ -31,6 +31,7 @@ claude-tools/
 | [context-bar](https://github.com/primelogiclabio/claude-context-bar) | mod | Context card above the prompt, off until `/context-bar show` or the `showBand` option: the window as one bar split by `/context` category, a legend with exact figures, a fill badge coloured by threshold, plus session tokens, cost and plan rate limits; `/context-bar` for the text breakdown |
 | [resource-monitor](https://github.com/primelogiclabio/claude-resource-monitor) | mod | CPU and memory of Claude Code and the processes it started: **Resources** pane with sparklines, status-line readout, warning colours, and a `resources` tool for Claude |
 | [skill-buddy](https://github.com/primelogiclabio/claude-skill-buddy) | mod | A pixel character in a row above the prompt while one of your own skills is running: typing at his desk, thinking up an idea that pops, jogging on a treadmill, typing until the laptop blows up, panicking at smoke, dozing off, falling out of bed, or the season's own mishap, waiting when Claude asks you something, then a cheer when it finishes or a facepalm when it fails, one picked at random each run. Each of the five skills here installs it with itself; its `show` option turns it off, and `plugins` says whose skills count |
+| [session-folders](https://github.com/primelogiclabio/claude-session-folders) | mod | A **Session folders** pane listing every folder the session can reach, the start folder and each added folder, with its git branch, kept current as folders are added and branches change; **Add folder** adds one through `/add-dir`, or in the desktop app through the app's own folder access; `/folders` |
 | [generate-docs](https://github.com/primelogiclabio/claude-generate-docs) | skill | Generates project or research documentation, or step-by-step guides with fill-in fields, as self-contained HTML, Markdown, PDF or a Claude artifact (system/light/dark theme, a choice of accent colours, jump-to-section menu, interactive diagrams, filled-in values to export, import and share, works offline) |
 | [daily-organizer](https://github.com/primelogiclabio/claude-daily-organizer) | skill | A personal daily organizer on claude.ai: Today, Up Next, Waiting On and Done lists that you and Claude both update, with a morning plan and an end-of-day summary. Was workday-tracker |
 | [jira-dashboard](https://github.com/primelogiclabio/claude-jira-dashboard) | skill | A Jira dashboard on claude.ai: new, recently updated and your own tickets from your Jira site, refreshed through the Atlassian connector, with a review backlog and discussion flags with notes |
@@ -70,11 +71,11 @@ three modes, and each behaves differently:
 - **Desktop Code tab**: Claude Code with a graphical interface. Behaves like the
   CLI.
 
-| Where you use Claude | Skills: generate-docs, daily-organizer, jira-dashboard, git-repo-creator, project-progress | Mods: context-bar, resource-monitor, skill-buddy, project-progress's pane |
+| Where you use Claude | Skills: generate-docs, daily-organizer, jira-dashboard, git-repo-creator, project-progress | Mods: context-bar, resource-monitor, skill-buddy, session-folders, project-progress's pane |
 | --- | --- | --- |
 | **Claude Code CLI** (terminal, including IDE terminals and JetBrains) | ✔ (daily-organizer and jira-dashboard: need the Artifact tools, see below; jira-dashboard also the Atlassian connector; git-repo-creator: needs `git` and `gh`) | ✔ everything: panes, the bar above the prompt, commands, tools, status line (skill-buddy: the words only, a terminal can't draw its character) |
 | **Desktop app, Code tab** (local or SSH session) | ✔ (daily-organizer and jira-dashboard: need the Artifact tools; jira-dashboard also the Atlassian connector; git-repo-creator: needs `git` and `gh`) | ✔ panes show as panels, and skill-buddy draws its animated character. Not in a **WSL** session, where plugins aren't available. |
-| **VS Code extension** chat panel | ✔ (daily-organizer and jira-dashboard: need the Artifact tools; jira-dashboard also the Atlassian connector; git-repo-creator: needs `git` and `gh`) | ⚠ partly. Hooks run, so the commands (`/context-bar`, `/resources text`, `/progress text`) and the tools work, but **panes and the bar aren't drawn**, so skill-buddy shows nothing. |
+| **VS Code extension** chat panel | ✔ (daily-organizer and jira-dashboard: need the Artifact tools; jira-dashboard also the Atlassian connector; git-repo-creator: needs `git` and `gh`) | ⚠ partly. Hooks run, so the commands (`/context-bar`, `/resources text`, `/progress text`) and the tools work, but **panes and the bar aren't drawn**, so skill-buddy shows nothing. session-folders hasn't been checked there. |
 | **Desktop app, Cowork** | ✔ from your claude.ai account (path 2 below), except git-repo-creator, project-progress and jira-dashboard | ✘ mods are Claude Code only |
 | **Desktop app, Chat** | ✔ from your claude.ai account (path 2), except git-repo-creator, project-progress and jira-dashboard | ✘ |
 | **claude.ai on the web** | ✔ from your claude.ai account (path 2), except git-repo-creator, project-progress and jira-dashboard | ✘ claude.ai doesn't run mods |
@@ -260,6 +261,7 @@ claude plugin install project-progress@claude-tools
 claude plugin install context-bar@claude-tools
 claude plugin install resource-monitor@claude-tools
 claude plugin install skill-buddy@claude-tools
+claude plugin install session-folders@claude-tools
 ```
 
 The five skills list skill-buddy as a dependency, so installing any of them
@@ -408,6 +410,12 @@ Nothing is installed. Repeat the flag to load more than one plugin.
    above the prompt shows the pixel character in one of his scenes, until
    Claude finishes the turn. The `plugins` option lists whose skills count,
    and `show` set to off hides it.
+10. **session-folders:** the **Session folders** pane opens beside the chat,
+    listing the start folder and every added folder with its git branch.
+    **Add folder** (`a`) adds another, and `/folders` shows or hides the
+    pane. From 1 December to 6 January it dresses up: `coal` means no git,
+    `lost in the snow` a missing folder, `snowed in` no answer from git; the
+    `season` option turns that off.
 
 #### Changing plugin options
 
@@ -418,6 +426,7 @@ The mods have options, listed in each one's README:
 | context-bar | `showBand`, `showLegend`, `warnAt`, `dangerAt`, `showCost` |
 | resource-monitor | `cpuWarn`, `memWarn`, `intervalSeconds`, `statusLine`, `autoOpen`, `injectContext` |
 | skill-buddy | `show`, `plugins`, `includeUserSkills`, `scene` |
+| session-folders | `showPane`, `season` |
 | project-progress (its pane) | `showPane`, `statusLine` |
 
 Set them in `/config` inside a session, or from the shell:
@@ -433,7 +442,7 @@ Start a new session after any change. The other skills have no options.
 
 | Symptom | Fix |
 | --- | --- |
-| A command (`/context-bar`, `/resources`, `/generate-docs`, `/daily-organizer`, `/jira-dashboard`, `/git-repo-creator`, `/project-progress`, `/progress`) isn't in the list | The folder isn't trusted, or the session started before you installed. Start a new session (the desktop app needs a full quit and reopen). Run `claude plugin list` (M) or `claude plugin validate <folder>` (B, C). |
+| A command (`/context-bar`, `/resources`, `/generate-docs`, `/daily-organizer`, `/jira-dashboard`, `/git-repo-creator`, `/project-progress`, `/progress`, `/folders`) isn't in the list | The folder isn't trusted, or the session started before you installed. Start a new session (the desktop app needs a full quit and reopen). Run `claude plugin list` (M) or `claude plugin validate <folder>` (B, C). |
 | `Plugin "…" not found in marketplace "claude-tools"` | Use the name from the table above, with `@claude-tools`. Run `claude plugin marketplace update claude-tools` to refresh the catalog. |
 | An install fails to clone the plugin | Each plugin installs from its own GitHub repo over HTTPS. Check that `git` works and the machine can reach github.com. |
 | A duplicate command or skill, or changes that seem to come from an old copy | Two install methods are active, or the plugin and an account skill are both on. Keep only one, and check `~/.claude/skills/` for an old copy. |
